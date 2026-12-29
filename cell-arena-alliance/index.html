@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CellArena Local</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD durante a partida -->
+  <div id="hud" class="hidden">
+    <div id="statsPanel" class="hud-box">
+      <div>Massa: <strong id="massDisplay">0</strong></div>
+      <div>Pontuação: <strong id="scoreDisplay">0</strong></div>
+      <div>Tempo: <strong id="timeDisplay">00:00</strong></div>
+    </div>
+
+    <div id="leaderboard" class="hud-box">
+      <h3>Top 10</h3>
+      <ol id="leaderboardList"></ol>
+    </div>
+
+    <!-- Estatísticas dos bots -->
+    <div id="botStatsPanel" class="hud-box">
+      <h3>Estatísticas dos Bots</h3>
+    
+      <div class="bot-stats-grid">
+        <div class="bot-stat-card">
+          <h4>Aggressive</h4>
+          <div>Ataques: <strong id="aggressiveAttacks">0</strong></div>
+          <div>Sucessos: <strong id="aggressiveSuccess">0</strong></div>
+          <div>Fracassos: <strong id="aggressiveFailed">0</strong></div>
+          <div>Em andamento: <strong id="aggressivePending">0</strong></div>
+          <div>Taxa de sucesso: <strong id="aggressiveRate">0%</strong></div>
+          <div>Massa ganha: <strong id="aggressiveGained">0</strong></div>
+          <div>Massa perdida: <strong id="aggressiveLost">0</strong></div>
+          <div>Mortes: <strong id="aggressiveDeaths">0</strong></div>
+          <div>Recompensa: <strong id="aggressiveReward">0</strong></div>
+          <div class="learning-title">APRENDIZADO</div>
+          
+          <div>Aggression: <strong id="aggressiveAggression">0.00</strong></div>
+          <div class="learning-bar">
+            <div id="aggressiveAggressionBar" class="learning-fill"></div>
+          </div>
+          
+          <div>Risk Tolerance: <strong id="aggressiveRisk">0.00</strong></div>
+          <div class="learning-bar">
+            <div id="aggressiveRiskBar" class="learning-fill"></div>
+          </div>
+        </div>
+    
+        <div class="bot-stat-card">
+          <h4>Strategic</h4>
+          <div>Ataques: <strong id="strategicAttacks">0</strong></div>
+          <div>Sucessos: <strong id="strategicSuccess">0</strong></div>
+          <div>Fracassos: <strong id="strategicFailed">0</strong></div>
+          <div>Em andamento: <strong id="strategicPending">0</strong></div>
+          <div>Taxa de sucesso: <strong id="strategicRate">0%</strong></div>
+          <div>Massa ganha: <strong id="strategicGained">0</strong></div>
+          <div>Massa perdida: <strong id="strategicLost">0</strong></div>
+          <div>Mortes: <strong id="strategicDeaths">0</strong></div>
+          <div>Recompensa: <strong id="strategicReward">0</strong></div>
+          <div class="learning-title">APRENDIZADO</div>
+          
+          <div>Aggression: <strong id="strategicAggression">0.00</strong></div>
+          <div class="learning-bar">
+            <div id="strategicAggressionBar" class="learning-fill"></div>
+          </div>
+          
+          <div>Risk Tolerance: <strong id="strategicRisk">0.00</strong></div>
+          <div class="learning-bar">
+            <div id="strategicRiskBar" class="learning-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="minimap" width="160" height="160"></canvas>
+  </div>
+
+  <!-- Tela Inicial -->
+  <div id="startScreen" class="overlay">
+    <div class="panel">
+      <h1>CellArena</h1>
+      <p class="subtitle">Local • Offline • Arena de Células</p>
+
+      <input
+        type="text"
+        id="playerName"
+        maxlength="16"
+        placeholder="Seu nome"
+        autocomplete="off"
+      >
+
+      <div class="color-section">
+        <span>Escolha sua cor:</span>
+        <div id="colorPicker" class="color-grid"></div>
+      </div>
+
+      <button id="playBtn" class="btn-primary">Normal</button>
+      <button id="btnSurvival" class="btn-primary">Sobrevivência</button>
+      <button id="btnSpectator" class="btn-primary">Espectador</button>
+
+      <div class="controls-hint">
+        <span><b>Mouse</b> Mover</span>
+        <span><b>Espaço</b> Ataque Comum</span>
+        <span><b>E</b> Em linha</span>
+        <span><b>S</b> Split</span>
+        <span><b>W</b> Ejetar massa / convidar bot</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela de Fim de Jogo -->
+  <div id="gameOverScreen" class="overlay hidden">
+    <div class="panel">
+      <h2>Você foi devorado!</h2>
+  
+      <div class="summary">
+        <div>Maior pontuação: <strong id="finalScore">0</strong></div>
+        <div>Tempo de sobrevivência: <strong id="finalTime">00:00</strong></div>
+      </div>
+  
+      <button id="restartBtn" class="btn-primary">
+        JOGAR NOVAMENTE
+      </button>
+  
+      <button id="spectatorBtn" class="btn-primary">
+        ESPECTAR PARTIDA
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu de Pausa -->
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="panel">
+      <h2>Jogo pausado</h2>
+  
+      <button id="continueBtn" class="btn-primary">
+        CONTINUAR
+      </button>
+  
+      <button id="exitSpectatorBtn" class="btn-primary">
+        SAIR DO MODO ESPECTADOR
+      </button>
+  
+      <button id="mainMenuBtn" class="btn-primary">
+        VOLTAR AO MENU INICIAL
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

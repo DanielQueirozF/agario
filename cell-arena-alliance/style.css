@@ -1,0 +1,325 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f4f7fb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1f2937;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Overlays (Menu e Game Over) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(4px);
+  z-index: 20;
+}
+
+.panel {
+  width: min(92vw, 380px);
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+  text-align: center;
+}
+
+.panel h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #111827;
+}
+
+.panel h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #dc2626;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+#playerName {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+
+#playerName:focus {
+  border-color: #2563eb;
+}
+
+.color-section {
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.color-swatch {
+  height: 32px;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.color-swatch:hover {
+  transform: scale(1.08);
+}
+
+.color-swatch.selected {
+  border-color: #111827;
+  transform: scale(1.1);
+}
+
+.btn-primary {
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.controls-hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.summary {
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 18px;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+/* HUD */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-box {
+  background: rgba(17, 24, 39, 0.72);
+  color: #f9fafb;
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(3px);
+}
+
+#statsPanel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  min-width: 155px;
+}
+
+#leaderboard {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 195px;
+}
+
+#leaderboard h3 {
+  text-align: center;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 4px;
+}
+
+#leaderboardList {
+  list-style: decimal inside;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+#leaderboardList li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#leaderboardList li.me {
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+#minimap {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 160px;
+  height: 160px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+@media (max-width: 600px) {
+  #leaderboard {
+    width: 145px;
+    font-size: 0.75rem;
+  }
+  #minimap {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* Painel de estatísticas dos bots */
+#botStatsPanel {
+  position: absolute;
+  top: 145px;
+  left: 16px;
+  width: 320px;
+  overflow: visible;
+}
+
+#botStatsPanel h3 {
+  text-align: center;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bot-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.bot-stat-card {
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.7rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.bot-stat-card h4 {
+  font-size: 0.8rem;
+  text-align: center;
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.bot-stat-card strong {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  #botStatsPanel {
+    top: 145px;
+    left: 10px;
+    width: 260px;
+  }
+
+  .bot-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bot-stat-card {
+    font-size: 0.65rem;
+  }
+}
+
+/* Indicadores de aprendizado da IA */
+.learning-title {
+  margin-top: 9px;
+  padding-top: 7px;
+  margin-bottom: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.learning-bar {
+  width: 100%;
+  height: 6px;
+  margin: 3px 0 7px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.learning-fill {
+  width: 0%;
+  height: 100%;
+  background: #22c55e;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
